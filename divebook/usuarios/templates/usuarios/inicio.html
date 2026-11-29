@@ -7,6 +7,10 @@
 
     {% if user.is_authenticated %}
         <p>Has iniciado sesión como <strong>{{ user.username }}</strong>.</p>
+        {# UT5 T4 (permissions): link only visible to users with the delete permission #}
+        {% if perms.auth.delete_user %}
+            <p><a href="{% url 'usuarios:gestionar' %}">Gestionar usuarios</a></p>
+        {% endif %}
     {% else %}
         <p>Inicia sesión si ya tienes cuenta o regístrate si eres nuevo.</p>
         <p>
