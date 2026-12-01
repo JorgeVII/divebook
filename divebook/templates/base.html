@@ -15,13 +15,20 @@
       <a href="{% url 'divetrips:list' %}">Salidas Buceo</a>
       <a href="{% url 'contact' %}">Contacto</a>
       <a href="{% url 'tres_en_raya:play' %}">Tres en raya</a>
+      <a href="{% url 'usuarios:inicio' %}">Usuarios</a>
+      {% if user.is_authenticated %}
+        <form class="nav-logout" method="post" action="{% url 'usuarios:cerrar_sesion' %}">
+          {% csrf_token %}
+          <button type="submit">Cerrar sesión</button>
+        </form>
+      {% endif %}
     </nav>
 
     <main>{% block content %} {% endblock %}</main>
 
     <footer>
       <p>&copy; 2026 Scuba Doo - Recreational dive trips</p>
-      <p>Páginas visitadas: {{ request.session.visitas }}</p> #New line for UT5 watch users visit
+      <p>Páginas visitadas: {{ request.session.visitas }}</p> {# UT5 T1 (visits): show session visit counter #}
     </footer>
 
     {% block scripts %} {% endblock %}
