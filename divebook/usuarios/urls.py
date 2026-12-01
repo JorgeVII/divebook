@@ -10,5 +10,6 @@ urlpatterns = [
     path("", views.inicio, name="inicio"),
     path("registro/", views.registro, name="registro"),
     path("login/", views.iniciar_sesion, name="iniciar_sesion"),
+    path("logout/", views.logout_action, name="cerrar_sesion"),
     path("gestionar/", views.gestionar_usuarios, name="gestionar"),
 ]

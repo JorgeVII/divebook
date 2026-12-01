@@ -1,6 +1,6 @@
 """Views for the usuarios app: sign up, log in and user management."""
 
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import (
     login_required,
     permission_required,
@@ -46,6 +46,11 @@ def iniciar_sesion(request):
 
     # UT5 T3 (log in): reached on GET or when user/password are wrong
     return render(request, "usuarios/iniciar_sesion.html", {"form": form})
+
+
+def logout_action(request):
+    logout(request)
+    return redirect("homepage")
 
 
 @login_required  # UT5 T4 (permissions): 1st check, the user must be logged in
